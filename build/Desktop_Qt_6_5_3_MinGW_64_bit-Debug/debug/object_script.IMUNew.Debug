@@ -1,0 +1,10 @@
+debug/carpaintwidget.o
+debug/crobot.o
+debug/datashow.o
+debug/main.o
+debug/mainwindow.o
+debug/serialport.o
+debug/moc_carpaintwidget.o
+debug/moc_datashow.o
+debug/moc_mainwindow.o
+debug/moc_serialport.o

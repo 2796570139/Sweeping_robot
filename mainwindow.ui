@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1079</width>
+    <height>876</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="layoutDirection">
+   <enum>Qt::LeftToRight</enum>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* 窗口背景（完全不变） */
+QMainWindow {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #f5f7fa, stop:1 #e6e9ef);
+}
+/* 按钮样式（完全不变） */
+QPushButton {
+    background-color: #409EFF;
+    color: white;
+    border-radius: 4px;
+    border: none;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+QPushButton:hover {background-color: #66b1ff;}
+QPushButton:pressed {background-color: #337ecc;}
+/* 分组框（仅调大标题字体，其他不变） */
+QGroupBox {
+    font-weight: bold;
+    color: #303133;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 14pt; /* 新增：调大分组框标题字体 */
+}
+/* 移动状态标签（核心放大+占满框 + 去掉边框） */
+QLabel#label_6 {
+    color: #F56C6C;
+    font: bold 36pt &quot;Microsoft YaHei UI&quot;; /* 22pt→36pt，加bold更饱满 */
+    text-align: center; /* 文字居中 */
+    vertical-align: middle; /* 垂直居中 */
+    padding: 0; /* 去掉上下padding，让文字占满垂直空间 */
+    margin: 0;
+    width: 100%; /* 水平占满 */
+    height: 100%; /* 垂直占满 */
+    border: none; /* 新增：强制去掉所有边框 */
+    /* 强制文字自适应容器（可选，防止文字溢出） */
+    qproperty-wordWrap: true;
+}
+/* 参数标签（核心放大+占满单元格） */
+QLabel[objectName^=&quot;label_&quot;], QLabel#label_m_x, QLabel#label_m_y {
+    font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;
+}
+/* 数据显示*/
+#groupBox {
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background-color: white;
+    padding: 5px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <property name="spacing">
+     <number>15</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>5</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>5</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QComboBox" name="cbB_chosePort"/>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_openPort">
+        <property name="text">
+         <string>打开串口</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_closePort">
+        <property name="text">
+         <string>关闭串口</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_StartTime">
+        <property name="text">
+         <string>开始</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_SelectText">
+        <property name="text">
+         <string>移动文本选择</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_reStart">
+        <property name="text">
+         <string>重新开始</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_Change">
+        <property name="text">
+         <string>切换</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="ptb_dataShow">
+        <property name="text">
+         <string>查看数据</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="2,1">
+      <item>
+       <widget class="QWidget" name="leftWidget" native="true">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_4" stretch="0,0">
+         <property name="spacing">
+          <number>5</number>
+         </property>
+         <property name="leftMargin">
+          <number>5</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>5</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="CarPaintWidget" name="carWidget" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>300</width>
+             <height>200</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background-color: white;
+    padding: 5px;</string>
+           </property>
+           <widget class="QLabel" name="label_6">
+            <property name="geometry">
+             <rect>
+              <x>480</x>
+              <y>10</y>
+              <width>181</width>
+              <height>61</height>
+             </rect>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">color: rgb(255, 0, 0);
+font: 25pt &quot;Microsoft YaHei UI&quot;;
+border:none;</string>
+            </property>
+            <property name="text">
+             <string>移动状态</string>
+            </property>
+           </widget>
+          </widget>
+         </item>
+         <item>
+          <widget class="QChartView" name="chartWidget" native="true">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>300</width>
+             <height>200</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background-color: white;
+    padding: 5px;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="midWidget" native="true">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout">
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_3" stretch="1,1,1,1,1,1,1,1,1,1,1">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <item>
+              <widget class="QLabel" name="Label">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>位移</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_7">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_4">
+             <item>
+              <widget class="QLabel" name="xLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>x坐标</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_m_x">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_5">
+             <item>
+              <widget class="QLabel" name="yLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>y坐标</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_m_y">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_6">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="ptb_CurAX">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+text-align: center; /* 文字居中，占满单元格视觉 */
+vertical-align: middle;
+padding: 0; /* 去掉内边距 */
+margin: 0;
+width: 100%; /* 水平占满所在单元格 */
+background:none;
+color:black;
+border-radius: 0px;</string>
+               </property>
+               <property name="text">
+                <string>ax</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_7">
+             <item>
+              <widget class="QLabel" name="m_axLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>m_ax</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_3">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_8">
+             <item>
+              <widget class="QLabel" name="ayLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>ay</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_2">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_9">
+             <item>
+              <widget class="QLabel" name="m_ayLabel">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>m_ay</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_9">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_10" stretch="1,1">
+             <item>
+              <widget class="QLabel" name="xLabel_2">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>x速度</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_5">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_11">
+             <item>
+              <widget class="QLabel" name="yLabel_2">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+    text-align: center; /* 文字居中，占满单元格视觉 */
+    vertical-align: middle;
+    padding: 0; /* 去掉内边距 */
+    margin: 0;
+    width: 100%; /* 水平占满所在单元格 */
+    height: 100%; /* 垂直占满所在单元格 */
+    /* 强制文字自适应（可选） */
+    qproperty-wordWrap: true;</string>
+               </property>
+               <property name="text">
+                <string>y速度</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_8">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_12">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="ptb_CurV">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+text-align: center; /* 文字居中，占满单元格视觉 */
+vertical-align: middle;
+padding: 0; /* 去掉内边距 */
+margin: 0;
+width: 100%; /* 水平占满所在单元格 */
+border-radius: 0px;
+background:none;
+color:black;</string>
+               </property>
+               <property name="text">
+                <string>V速度</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_m_v">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_13">
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="ptb_CurYAW">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: bold 18pt &quot;Microsoft YaHei UI&quot;; /* 12pt→18pt，加bold更醒目 */
+text-align: center; /* 文字居中，占满单元格视觉 */
+vertical-align: middle;
+padding: 0; /* 去掉内边距 */
+margin: 0;
+width: 100%; /* 水平占满所在单元格 */
+background:none;
+color:black;
+border-radius: 0px;</string>
+               </property>
+               <property name="text">
+                <string>航向角</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_4">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1079</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CarPaintWidget</class>
+   <extends>QWidget</extends>
+   <header>carpaintwidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>QChartView</class>
+   <extends>QWidget</extends>
+   <header>QtCharts/QChartsView.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,10 @@
+release/carpaintwidget.o
+release/crobot.o
+release/datashow.o
+release/main.o
+release/mainwindow.o
+release/serialport.o
+release/moc_carpaintwidget.o
+release/moc_datashow.o
+release/moc_mainwindow.o
+release/moc_serialport.o
